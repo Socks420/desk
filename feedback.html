@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Feedback for Hutchinson Lighting</title>
+<style>
+:root{--bg:#f6f3ee;--card:#ffffff;--fg:#1d1a22;--mute:#6a6473;--line:#e3ddd2;--acc:#b86a00;--accfg:#ffffff;--star:#e0a000;--ok:#1d7a4f;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0e14;--card:#191722;--fg:#f1eef7;--mute:#a39cb3;--line:#2c2938;--acc:#ffb23e;--accfg:#1a1200;--star:#ffc233;--ok:#5fd6a0;--bad:#ff8a80}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+main{max-width:560px;margin:0 auto}
+.brand{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:700;margin:6px 0 10px}
+h1{font-size:1.65rem;line-height:1.2;margin:0 0 8px;text-wrap:balance}
+p{margin:0 0 14px}
+.m{color:var(--mute);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+label,.lab{display:block;font-weight:600;margin:16px 0 6px}
+label small,.lab small{font-weight:400;color:var(--mute)}
+input[type=text],textarea{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.stars{display:flex;gap:4px;margin:4px 0 2px}
+.stars button{background:none;border:0;font-size:2.3rem;line-height:1;color:var(--line);cursor:pointer;padding:2px 4px;min-width:44px;min-height:44px}
+.stars button.on{color:var(--star)}
+.opt{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:10px 0;cursor:pointer}
+.opt input{margin-top:5px;width:18px;height:18px;flex:none;accent-color:var(--acc)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:420px){.row{grid-template-columns:1fr}}
+button.go{width:100%;font:inherit;font-weight:700;background:var(--acc);color:var(--accfg);border:0;border-radius:12px;padding:14px;margin-top:8px;cursor:pointer}
+button.go[disabled]{opacity:.6}
+.err{color:var(--bad);margin:10px 0 0;min-height:1.2em}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0}.th{position:relative;width:84px;height:84px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}.th img{width:100%;height:100%;object-fit:cover;display:block}.th button{position:absolute;top:3px;right:3px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:16px;line-height:1;cursor:pointer;padding:0}.addp{display:inline-block;font-weight:600;border:1px dashed var(--acc);color:var(--acc);border-radius:10px;padding:10px 14px;cursor:pointer}.addp input{position:absolute;opacity:0;width:1px;height:1px}.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done{text-align:center;padding:30px 10px}
+.done .big{font-size:2.6rem;margin-bottom:6px}
+.foot{margin-top:22px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<div class="brand">Hutchinson Lighting</div>
+<div id="app"></div>
+<p class="m foot">Your answers go straight to Daniel Hutchinson. Nothing is posted anywhere unless you say it can be.</p>
+</main>
+<script>
+(function(){
+var q=new URLSearchParams(location.search),E=q.get('e')||'',C=(q.get('c')||'').slice(0,40),J=(q.get('j')||'').slice(0,160),N=(q.get('n')||'').slice(0,80);
+var app=document.getElementById('app'),rating=0,sending=false;
+var okE=/^[A-Za-z0-9_-]{20,200}$/.test(E);
+function el(h){var d=document.createElement('div');d.innerHTML=h;return d}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function uid(){var a=new Uint8Array(9);crypto.getRandomValues(a);return Array.prototype.map.call(a,function(x){return x.toString(36).padStart(2,'0')}).join('').slice(0,16)}
+if(!okE){app.innerHTML='<h1>This link is not complete</h1><p>Please open the link from the email again. If it still does not work, reply to the email and I will fix it.</p>';return}
+var title=J?'How was '+esc(J)+'?':'How was it working together?';
+app.innerHTML='<h1>'+title+'</h1><p class="m">Thank you for taking a minute. Honest feedback helps me do better work and lets other clients know what to expect.</p>'
++'<form class="card" id="f" novalidate>'
++'<div class="lab" id="rl">Overall <small>(tap a star)</small></div><div class="stars" role="radiogroup" aria-labelledby="rl" id="st"></div>'
++'<label for="quote">A few words about the experience <small>(a sentence or two is perfect)</small></label><textarea id="quote" maxlength="1500" placeholder="What was it like working together? What stood out?"></textarea>'
++'<div class="row"><div><label for="name">Your name</label><input type="text" id="name" maxlength="80" autocomplete="name" value="'+esc(N)+'"></div><div><label for="role">Your role <small>(optional)</small></label><input type="text" id="role" maxlength="80" autocomplete="organization-title" placeholder="Tour manager, GM..."></div></div>'
++'<label for="company">Company, venue or artist <small>(optional)</small></label><input type="text" id="company" maxlength="100" autocomplete="organization">'
++'<div class="lab" style="margin-top:20px">May I share this publicly?</div>'
++'<label class="opt"><input type="radio" name="perm" value="full" checked><span>Yes, with my name and company</span></label>'
++'<label class="opt"><input type="radio" name="perm" value="first"><span>Yes, but only my first name and company</span></label>'
++'<label class="opt"><input type="radio" name="perm" value="anon"><span>Yes, but keep me anonymous</span></label>'
++'<label class="opt"><input type="radio" name="perm" value="private"><span>No, this is just feedback for me</span></label>'
++'<label for="priv">Anything I could do better? <small>(private, optional)</small></label><textarea id="priv" maxlength="1500" style="min-height:80px"></textarea>'
++'<div class="lab">Photos <small>(optional, up to 3)</small></div><label class="addp" for="ph">+ Add photos<input type="file" id="ph" accept="image/*" multiple></label><div class="thumbs" id="th"></div><div class="m" style="margin-top:6px">Photos follow the sharing choice above.</div>'
++'<div class="hp" aria-hidden="true"><label>Website <input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>'
++'<div class="err" id="err" role="alert"></div><button class="go" id="go" type="submit">Send feedback</button></form>';
+var st=document.getElementById('st');
+for(var i=1;i<=5;i++){(function(i){var b=document.createElement('button');b.type='button';b.textContent='\u2605';b.setAttribute('role','radio');b.setAttribute('aria-checked','false');b.setAttribute('aria-label',i+' of 5 stars');b.onclick=function(){rating=i;paint()};st.appendChild(b)})(i)}
+function paint(){[].forEach.call(st.children,function(b,k){var on=k<rating;b.className=on?'on':'';b.setAttribute('aria-checked',k+1===rating?'true':'false')})}
+function v(i){return document.getElementById(i).value.trim()}
+function done(){app.innerHTML='<div class="card done"><div class="big">\u2728</div><h1>Thank you!</h1><p>I really appreciate you taking the time. It means a lot.</p></div>'}
+var sid=uid(),photos=[];
+function drawTh(){var t=document.getElementById('th');t.innerHTML='';photos.forEach(function(p,i){var d=document.createElement('div');d.className='th';var im=document.createElement('img');im.src=p;im.alt='Photo '+(i+1);var b=document.createElement('button');b.type='button';b.textContent='\u00d7';b.setAttribute('aria-label','Remove photo '+(i+1));b.onclick=function(){photos.splice(i,1);drawTh()};d.appendChild(im);d.appendChild(b);t.appendChild(d)})}
+function shrink(file){return new Promise(function(ok,no){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var m=1400,r=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.8))};im.onerror=function(){URL.revokeObjectURL(u);no()};im.src=u})}
+document.getElementById('ph').addEventListener('change',function(e){var fs=[].slice.call(e.target.files),err=document.getElementById('err');e.target.value='';err.textContent='';
+ (function next(){var file=fs.shift();if(!file)return;if(photos.length>=3){err.textContent='Up to 3 photos.';return}shrink(file).then(function(d){photos.push(d);drawTh();next()}).catch(function(){err.textContent='One of those files could not be read as a photo.';next()})})()});
+document.getElementById('f').addEventListener('submit',function(ev){
+ ev.preventDefault();if(sending)return;var err=document.getElementById('err');err.textContent='';
+ if(!rating){err.textContent='Tap a star rating first.';return}
+ if(v('quote').length<3){err.textContent='Add a few words about the experience.';return}
+ var perm=document.querySelector('input[name=perm]:checked').value;
+ if(perm!=='private'&&perm!=='anon'&&!v('name')){err.textContent='Add your name, or choose anonymous or private.';return}
+ var body=JSON.stringify({id:sid,lead:C,job:J,rating:rating,quote:v('quote'),name:v('name'),role:v('role'),company:v('company'),permission:perm,priv:v('priv'),website:v('website'),photos:photos});
+ var url='https://script.google.com/macros/s/'+E+'/exec',btn=document.getElementById('go');sending=true;btn.disabled=true;btn.textContent='Sending...';
+ function fail(){sending=false;btn.disabled=false;btn.textContent='Send feedback';err.textContent='Could not send. Check your connection and try again.'}
+ fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok)done();else fail()}).catch(function(){
+  // The reply can be blocked even when the send worked. Retry once without reading the reply; the same id means it cannot be saved twice.
+  fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body}).then(done).catch(fail)})
+});
+})();
+</script>
+</body>
+</html>
